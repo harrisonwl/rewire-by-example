@@ -1,6 +1,6 @@
 # 3rd Interpreter: Adding a Register
 
-The code for this section is [Register.hs](Register.hs).
+The code for this section is [Register.hs](../../../code/chapter0/Register.hs).
 
 ```haskell
 module Register where

@@ -6,13 +6,26 @@ import ReWire.Finite
 import ReWire.Vectors
 import Data.Vector.Sized as DVS hiding (index) 
 
-least :: KnownNat n => Vec n Bit -> Maybe (Finite n)
-least v = snd $ DVS.foldl delta (finite 0 , Nothing) v
-  where
-    delta :: KnownNat n => (Finite n , Maybe (Finite n)) -> Bit -> (Finite n , Maybe (Finite n))
-    delta (i , Just j) _  = (i + finite 1 , Just j)
-    delta (i , Nothing) b = if b then (i + finite 1 , Just i)
-                                   else (i + finite 1 , Nothing)
+-- least :: KnownNat n => Vec n Bit -> Maybe (Finite n)
+-- least v = snd $ DVS.foldl delta (finite 0 , Nothing) v
+--   where
+--     delta :: KnownNat n => (Finite n , Maybe (Finite n)) -> Bit -> (Finite n , Maybe (Finite n))
+--     delta (i , Just j) _  = (i + finite 1 , Just j)
+--     delta (i , Nothing) b = if b then (i + finite 1 , Just i)
+--                                    else (i + finite 1 , Nothing)
+--
+-- lst :: (a -> Bool) -> [a] -> Maybe a
+-- lst p = Prelude.foldr (\ x acc -> if p x then Just x else acc) Nothing
+--
+-- veclst :: (a -> Bool) -> Vector n a -> Maybe a
+-- veclst p = DVS.foldr (\ x acc -> if p x then Just x else acc) Nothing
+
+least :: Vec 4 Bit -> Maybe (Finite 4)
+least v | v `index` finite 0 = Just $ finite 0
+        | v `index` finite 1 = Just $ finite 1
+        | v `index` finite 2 = Just $ finite 2
+        | v `index` finite 3 = Just $ finite 3
+        | otherwise          = Nothing
 
 type Cfg = Vec 4 (Vec 4 Bit)
 
@@ -25,6 +38,12 @@ s @@ (i , j) = s `index` i `index` j
 cbar :: Vec 4 (Maybe (W 8)) -> Cfg -> Vec 4 (Maybe (W 8))
 cbar ins cfg = undefined
 
+-- you need a (Vec 4 I) as input
+data InputSignal = Send    (W 8)      -- 
+                 | Access  (Finite 4) -- 
+                 | Release (Finite 4) -- 
+                 | Nop                -- 
+       
 switch :: t -> t -> Bit -> (t, t)
 switch x _ True  = (x,x)
 switch x y False = (x,y)

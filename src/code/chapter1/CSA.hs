@@ -6,7 +6,7 @@ import ReWire
 import ReWire.Bits
 
 -- | ReWire compiler will complain if this is imported
--- import ReWire.Interactive
+import ReWire.Interactive
 
 f :: W 8 -> W 8 -> W 8 -> (W 8, W 8)
 f a b c = ( ((a .&. b) .|. (a .&. c) .|. (b .&. c) ) <<. lit 1 , (a ^ b) ^ c )
@@ -40,7 +40,7 @@ start :: ReacT (W 8, W 8, W 8) (W 8, W 8) Identity ()
 start = csa (_0, _0, _0)
 
 -- -- | ReWire compiler will complain if this is here (i.e., comment it before compiling):
--- inputs :: [(W 8 , W 8 , W 8)]
--- inputs = (_40 , _25 , _20)
---        : (_41 , _25 , _20)
---        : (_40 , _25 , _20)  : []
+inputs :: [(W 8 , W 8 , W 8)]
+inputs = (_40 , _25 , _20)
+       : (_41 , _25 , _20)
+       : (_40 , _25 , _20)  : []

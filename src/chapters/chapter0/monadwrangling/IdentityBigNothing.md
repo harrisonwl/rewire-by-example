@@ -1,6 +1,6 @@
 # The `Identity` Monad is a Big Nothingburger
 
-We introduce now the `Identity` monad, which doesn't really give you anything at all. I introduce it first because it uses Haskell's built-in monad syntax, and it's useful to meet that syntax first when the monad is just a big nothing. The code for this section is found in [IdentityMonad.hs](IdentityMonad.hs) and [IdentityMonadDo.hs](IdentityMonadDo.hs).
+We introduce now the `Identity` monad, which doesn't really give you anything at all. I introduce it first because it uses Haskell's built-in monad syntax, and it's useful to meet that syntax first when the monad is just a big nothing. The code for this section is found in [IdentityMonad.hs](../../../code/chapter0/IdentityMonad.hs) and [IdentityMonadDo.hs](../../../code/chapter0/IdentityMonadDo.hs).
 
 First, here's the new interpreter `eval1`. The salient point is that `eval0` and `eval1` are doing the same thing, but what's all this `return` and `>>=` business? (They're explained below if you want to skip ahead.)
 ```haskell

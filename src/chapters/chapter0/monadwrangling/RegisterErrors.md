@@ -1,6 +1,6 @@
 # 4th: Errors + Register
 
-The code for this is [RegisterError.hs](RegisterError.hs). In this example, we want to add both a possibly error-producing computation along with the register. This is done mostly through monadic means.
+The code for this is [RegisterError.hs](../../../code/chapter0/RegisterError.hs). In this example, we want to add both a possibly error-producing computation along with the register. This is done mostly through monadic means.
 
 
 ```haskell

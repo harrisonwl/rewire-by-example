@@ -1,6 +1,6 @@
 # 2nd Interpreter: Errors and Maybe
 
-The code for this section is found in [Errors.hs](Errors.hs). This new interpreter adds a new arithmetic operation `Div`. I pasted in the `eval0` with a new case for `Div`.
+The code for this section is found in [Errors.hs](../../../code/chapter0/Errors.hs). This new interpreter adds a new arithmetic operation `Div`. I pasted in the `eval0` with a new case for `Div`.
 ```haskell
 module Errors where
 
