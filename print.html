@@ -244,7 +244,7 @@ Also available online (I believe).</li>
 <a href="chapters/chapter0/monadwrangling/MonadWrangling.hs">MonadWrangling.hs</a>. These monad and monad transformer definitions are in the style of earlier versions of GHC, which were immensely easier to understand than the current mess.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="simple-arithmetic-expressions"><a href="#simple-arithmetic-expressions" class="header">Simple Arithmetic Expressions</a></h1>
-<p>The first interpreter, found in <a href="chapters/chapter0/monadwrangling/Arith.hs">Arith.hs</a>, defines a language <code>Exp</code> that has integer constants, negation, and addition. These correspond to the constructors <code>Const</code>, <code>Neg</code>, and <code>Add</code> of the <code>Exp</code> data type. The interpreter <code>eval0</code> does not use a monad and should be fairly self-explanatory.</p>
+<p>The first interpreter, found in <a href="code/chapter0/Arith.hs">Arith.hs</a>, defines a language <code>Exp</code> that has integer constants, negation, and addition. These correspond to the constructors <code>Const</code>, <code>Neg</code>, and <code>Add</code> of the <code>Exp</code> data type. The interpreter <code>eval0</code> does not use a monad and should be fairly self-explanatory.</p>
 <pre><code class="language-haskell">module Arith where
 
 data Exp = Const Int | Neg Exp | Add Exp Exp
@@ -271,7 +271,7 @@ a = Add c n
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-identity-monad-is-a-big-nothingburger"><a class="header" href="#the-identity-monad-is-a-big-nothingburger">The <code>Identity</code> Monad is a Big Nothingburger</a></h1>
-<p>We introduce now the <code>Identity</code> monad, which doesn’t really give you anything at all. I introduce it first because it uses Haskell’s built-in monad syntax, and it’s useful to meet that syntax first when the monad is just a big nothing. The code for this section is found in <a href="chapters/chapter0/monadwrangling/IdentityMonad.hs">IdentityMonad.hs</a> and <a href="chapters/chapter0/monadwrangling/IdentityMonadDo.hs">IdentityMonadDo.hs</a>.</p>
+<p>We introduce now the <code>Identity</code> monad, which doesn’t really give you anything at all. I introduce it first because it uses Haskell’s built-in monad syntax, and it’s useful to meet that syntax first when the monad is just a big nothing. The code for this section is found in <a href="code/chapter0/IdentityMonad.hs">IdentityMonad.hs</a> and <a href="code/chapter0/IdentityMonadDo.hs">IdentityMonadDo.hs</a>.</p>
 <p>First, here’s the new interpreter <code>eval1</code>. The salient point is that <code>eval0</code> and <code>eval1</code> are doing the same thing, but what’s all this <code>return</code> and <code>&gt;&gt;=</code> business? (They’re explained below if you want to skip ahead.)</p>
 <pre><code class="language-haskell">module IdentityMonad where
 
@@ -324,7 +324,7 @@ Identity 0
 <p>The code <code>IdentityMonadDo.hs</code> just reformulates the code in <code>IdentityMonad.hs</code> using <code>do</code> notation.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="2nd-interpreter-errors-and-maybe"><a class="header" href="#2nd-interpreter-errors-and-maybe">2nd Interpreter: Errors and Maybe</a></h1>
-<p>The code for this section is found in <a href="chapters/chapter0/monadwrangling/Errors.hs">Errors.hs</a>. This new interpreter adds a new arithmetic operation <code>Div</code>. I pasted in the <code>eval0</code> with a new case for <code>Div</code>.</p>
+<p>The code for this section is found in <a href="code/chapter0/Errors.hs">Errors.hs</a>. This new interpreter adds a new arithmetic operation <code>Div</code>. I pasted in the <code>eval0</code> with a new case for <code>Div</code>.</p>
 <pre><code class="language-haskell">module Errors where
 
 data Exp = Const Int | Neg Exp | Add Exp Exp
@@ -397,7 +397,7 @@ Nothing &gt;&gt;= f  = Nothing
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="3rd-interpreter-adding-a-register"><a class="header" href="#3rd-interpreter-adding-a-register">3rd Interpreter: Adding a Register</a></h1>
-<p>The code for this section is <a href="chapters/chapter0/monadwrangling/Register.hs">Register.hs</a>.</p>
+<p>The code for this section is <a href="code/chapter0/Register.hs">Register.hs</a>.</p>
 <pre><code class="language-haskell">module Register where
 
 import Control.Monad.State
@@ -453,7 +453,7 @@ eval3 X           = readX
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="4th-errors--register"><a class="header" href="#4th-errors--register">4th: Errors + Register</a></h1>
-<p>The code for this is <a href="chapters/chapter0/monadwrangling/RegisterError.hs">RegisterError.hs</a>. In this example, we want to add both a possibly error-producing computation along with the register. This is done mostly through monadic means.</p>
+<p>The code for this is <a href="code/chapter0/RegisterError.hs">RegisterError.hs</a>. In this example, we want to add both a possibly error-producing computation along with the register. This is done mostly through monadic means.</p>
 <pre><code class="language-haskell">module Register where
 
 import Control.Monad.State
